@@ -19,13 +19,20 @@ For commercial licensing, please contact support@quantumnous.com
 export function applyFaviconToDom(url: string) {
   if (typeof document === 'undefined' || !url) return
   try {
-    const next = new URL(url, window.location.href).href
+    const icon = new URL(url, window.location.href)
+    if (
+      icon.origin === window.location.origin &&
+      icon.pathname === '/vision-tech-icon.png'
+    ) {
+      icon.pathname = '/vision-tech-favicon.ico'
+    }
+    const next = icon.href
     const existing =
       document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')
     if (existing.length === 1 && existing[0].href === next) return
     const link = document.createElement('link')
     link.rel = 'icon'
-    link.href = url
+    link.href = next
     existing.forEach((l) => l.remove())
     document.head.appendChild(link)
   } catch {
