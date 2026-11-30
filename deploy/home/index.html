@@ -10,7 +10,9 @@
   <script>document.documentElement.toggleAttribute("data-embedded", window.parent !== window);</script>
   <link rel="stylesheet" href="./style.css?v=3">
   <script defer src="./translations.js?v=3"></script>
-  <script defer src="./home.js?v=3"></script>
+  <script defer src="./language.js"></script>
+  <script defer src="./example-models.js"></script>
+  <script defer src="./home.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-text="skipToContent">跳转到主要内容</a>
@@ -50,32 +52,7 @@
         <fieldset class="model-picker" aria-describedby="sample-models-note">
           <legend data-text="chooseModel">选择示例型号</legend>
           <p id="sample-models-note" data-text="sampleModelsNote">这些型号用于演示。发送请求前，请确认所选型号和接口已在渠道中启用。</p>
-          <div class="model-grid">
-            <div class="model-family" role="group" aria-labelledby="deepseek-family">
-              <h3 id="deepseek-family" dir="ltr">DeepSeek</h3>
-              <label class="model-option"><input type="radio" name="sample-model" value="deepseek-v4-pro" checked><code dir="ltr">deepseek-v4-pro</code></label>
-              <label class="model-option"><input type="radio" name="sample-model" value="deepseek-v4-flash"><code dir="ltr">deepseek-v4-flash</code></label>
-            </div>
-            <div class="model-family" role="group" aria-labelledby="glm-family">
-              <h3 id="glm-family" dir="ltr">GLM</h3>
-              <label class="model-option"><input type="radio" name="sample-model" value="glm-5.3"><code dir="ltr">glm-5.3</code></label>
-              <label class="model-option"><input type="radio" name="sample-model" value="glm-5.3-flash"><code dir="ltr">glm-5.3-flash</code></label>
-            </div>
-            <div class="model-family" role="group" aria-labelledby="kimi-family">
-              <h3 id="kimi-family" dir="ltr">Kimi</h3>
-              <label class="model-option"><input type="radio" name="sample-model" value="kimi-k3"><code dir="ltr">kimi-k3</code></label>
-            </div>
-            <div class="model-family" role="group" aria-labelledby="doubao-family">
-              <h3 id="doubao-family" dir="ltr" data-text="doubao">豆包</h3>
-              <label class="model-option"><input type="radio" name="sample-model" value="doubao-seed-2.1-pro"><code dir="ltr">doubao-seed-2.1-pro</code></label>
-              <label class="model-option"><input type="radio" name="sample-model" value="doubao-seed-2.1-turbo"><code dir="ltr">doubao-seed-2.1-turbo</code></label>
-            </div>
-            <div class="model-family" role="group" aria-labelledby="qwen-family">
-              <h3 id="qwen-family" dir="ltr">Qwen</h3>
-              <label class="model-option"><input type="radio" name="sample-model" value="qwen3.8-max"><code dir="ltr">qwen3.8-max</code></label>
-              <label class="model-option"><input type="radio" name="sample-model" value="qwen3.8-flash"><code dir="ltr">qwen3.8-flash</code></label>
-            </div>
-          </div>
+          <div class="model-grid"></div>
         </fieldset>
         <div class="workbench-grid">
           <div class="request-options" role="group" aria-label="选择接口" data-label="chooseRequest">
@@ -160,7 +137,7 @@
             <code id="endpoint" dir="ltr">https://34.18.232.79/v1</code>
             <button class="copy" type="button" data-copy="endpoint" data-text="copy" data-label="copyEndpoint">复制</button>
           </div>
-          <a class="text-link" href="https://docs.newapi.pro" target="_blank" rel="noopener noreferrer"><span data-text="docs">查看开发文档</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/docs/" target="_top"><span data-text="docs">查看开发文档</span><span class="arrow" aria-hidden="true">↗</span></a>
         </aside>
       </div>
     </section>
@@ -168,7 +145,7 @@
     <section class="section wrap faq" aria-labelledby="faq-title">
       <div>
         <h2 id="faq-title" data-text="faqTitle">常见问题</h2>
-        <a class="text-link" href="https://docs.newapi.pro" target="_blank" rel="noopener noreferrer"><span data-text="docs">查看开发文档</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/docs/" target="_top"><span data-text="docs">查看开发文档</span><span class="arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="questions">
         <details>
@@ -197,7 +174,7 @@
     <a class="footer-brand" href="/" target="_top"><img src="/vision-tech-tab.png" width="30" height="30" alt=""><span data-text="product">汇境智能 API 平台</span></a>
     <div class="footer-links">
       <a href="/pricing" target="_top" data-text="models">浏览模型广场</a>
-      <a href="https://docs.newapi.pro" target="_blank" rel="noopener noreferrer" data-text="docs">查看开发文档</a>
+      <a href="/docs/" target="_top" data-text="docs">查看开发文档</a>
       <a href="/sign-in" target="_top" data-text="signIn">登录</a>
     </div>
   </footer>

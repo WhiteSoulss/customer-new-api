@@ -1,28 +1,37 @@
+const modelGrid = document.querySelector(".model-grid");
+for (const [familyIndex, [family, models]] of exampleModelFamilies.entries()) {
+  const card = document.createElement("div");
+  card.className = "model-family";
+  card.setAttribute("role", "group");
+  const title = document.createElement("h3");
+  title.id = "model-family-" + familyIndex;
+  title.dir = "ltr";
+  title.textContent = family;
+  if (family === "Doubao") title.dataset.text = "doubao";
+  card.setAttribute("aria-labelledby", title.id);
+  card.append(title);
+  for (const [modelIndex, model] of models.entries()) {
+    const label = document.createElement("label");
+    label.className = "model-option";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "sample-model";
+    input.value = model;
+    input.defaultChecked = familyIndex === 0 && modelIndex === 0;
+    const code = document.createElement("code");
+    code.dir = "ltr";
+    code.textContent = model;
+    label.append(input, code);
+    card.append(label);
+  }
+  modelGrid.append(card);
+}
+
 const textElements = document.querySelectorAll("[data-text]");
 const labelElements = document.querySelectorAll("[data-label]");
 const status = document.getElementById("status");
 const copyTimers = new WeakMap();
 let translations;
-
-function supportedLanguage(value) {
-  if (typeof value !== "string") return undefined;
-  const base = value.toLowerCase().split("-")[0];
-  switch (base) {
-    case "zhtw":
-      return "zh-TW";
-    case "zh":
-      return /^zh-(tw|hk|mo|hant)(-|$)/i.test(value) ? "zh-TW" : "zh-CN";
-    case "zhcn":
-      return "zh-CN";
-    case "en":
-    case "fr":
-    case "ru":
-    case "ar":
-    case "ja":
-    case "vi":
-      return base;
-  }
-}
 
 function applyLanguage(language) {
   const next = homeTranslations[language];
