@@ -57,9 +57,13 @@ languageSelect.addEventListener("change", () => {
 });
 
 window.addEventListener("message", (event) => {
-  if (window.parent === window || event.source !== window.parent || event.origin !== location.origin || selectedLanguage) return;
+  if (window.parent === window || event.source !== window.parent || event.origin !== location.origin) return;
+  const theme = event.data?.themeMode;
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.dataset.parentTheme = theme;
+  }
   const language = supportedLanguage(event.data?.lang);
-  if (language) applyLanguage(language);
+  if (!selectedLanguage && language) applyLanguage(language);
 });
 
 const baseUrl = location.origin + "/v1";

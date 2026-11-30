@@ -13,6 +13,20 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.6; }
+
+/* The fixed New API header covers the first 4rem of the embedded viewport. */
+html[data-embedded] {
+  overflow: hidden;
+  background: #fff;
+}
+html[data-embedded][data-parent-theme="dark"] { background: oklch(.235 0 0); }
+html[data-embedded] body {
+  position: fixed;
+  inset: 4rem 0 0;
+  overflow: auto;
+  scroll-behavior: inherit;
+}
+[data-embedded] .hero-bar .product { display: none; }
 h1, h2, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 button, select { font: inherit; }
@@ -79,6 +93,7 @@ button, select, summary { cursor: pointer; }
   position: relative;
   display: flex;
   align-items: center;
+  margin-inline-start: auto;
 }
 .language-control svg {
   position: absolute;
@@ -101,6 +116,7 @@ button, select, summary { cursor: pointer; }
 }
 
 .hero-content { padding-block: 67px 60px; max-width: 600px; }
+[data-embedded] .hero-content { padding-block-start: 36px; }
 .hero h1 {
   font-size: clamp(2.8rem, 5.85vw, 5.15rem);
   line-height: 1.12;
@@ -235,7 +251,6 @@ pre { margin: 0; padding: 18px; color: #bbdaff; overflow: auto; text-align: left
   .hero-layer { padding-block-end: 25px; }
   .hero-bar { padding-block: 16px; }
   .product { font-size: .78rem; }
-  .language-control { margin-inline-start: auto; }
   .hero-content { padding-block: 47px 115px; }
   .hero-description { font-size: .96rem; }
   .hero-image, [dir="rtl"] .hero-image { height: 70%; inset-block: auto 26px; opacity: .68; }
