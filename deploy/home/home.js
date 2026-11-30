@@ -25,7 +25,9 @@ function supportedLanguage(value) {
 }
 
 function applyLanguage(language) {
-  translations = homeTranslations[language];
+  const next = homeTranslations[language];
+  if (translations === next) return;
+  translations = next;
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
   document.querySelector('meta[name="description"]').content = translations.intro;
@@ -56,50 +58,138 @@ window.addEventListener("message", (event) => {
 });
 
 const baseUrl = location.origin + "/v1";
-const shellLine = " " + "\\";
-const examples = {
-  chat: [
-    "curl " + baseUrl + "/chat/completions" + shellLine,
-    '  -H "Authorization: Bearer $NEW_API_KEY"' + shellLine,
-    '  -H "Content-Type: application/json"' + shellLine,
-    "  -d '{",
-    '    "model": "YOUR_MODEL_ID",',
-    '    "messages": [{"role": "user", "content": "Hello!"}]',
-    "  }'",
-  ],
-  models: [
-    "curl " + baseUrl + "/models" + shellLine,
-    '  -H "Authorization: Bearer $NEW_API_KEY"',
-  ],
-  messages: [
-    "curl " + baseUrl + "/messages" + shellLine,
-    '  -H "x-api-key: $NEW_API_KEY"' + shellLine,
-    '  -H "anthropic-version: 2023-06-01"' + shellLine,
-    '  -H "Content-Type: application/json"' + shellLine,
-    "  -d '{",
-    '    "model": "YOUR_MODEL_ID",',
-    '    "max_tokens": 256,',
-    '    "messages": [{"role": "user", "content": "Hello!"}]',
-    "  }'",
-  ],
+const message = { role: "user", content: "Hello!" };
+const requests = {
+  chat: {
+    path: "/chat/completions",
+    headers: { Authorization: "Bearer $NEW_API_KEY" },
+    payload: { model: "YOUR_MODEL_ID", messages: [message] },
+  },
+  messages: {
+    path: "/messages",
+    headers: { "x-api-key": "$NEW_API_KEY", "anthropic-version": "2023-06-01" },
+    payload: { model: "YOUR_MODEL_ID", max_tokens: 256, messages: [message] },
+  },
+  models: {
+    path: "/models",
+    headers: { Authorization: "Bearer $NEW_API_KEY" },
+  },
 };
+
+function renderCurl(request) {
+  const rows = ["curl " + baseUrl + request.path];
+  for (const [key, value] of Object.entries(request.headers)) {
+    rows.push('  -H "' + key + ": " + value + '"');
+  }
+  if (request.payload) {
+    rows.push('  -H "Content-Type: application/json"');
+    rows.push("  -d '" + JSON.stringify(request.payload, null, 2) + "'");
+  }
+  return rows.join(" \\\n");
+}
+
+function headerValue(value, keyVariable) {
+  const placeholder = "$NEW_API_KEY";
+  if (!value.endsWith(placeholder)) return JSON.stringify(value);
+  const prefix = value.slice(0, -placeholder.length);
+  return prefix ? JSON.stringify(prefix) + " + " + keyVariable : keyVariable;
+}
+
+function renderPython(request) {
+  const method = request.payload ? "post" : "get";
+  const headers = Object.entries(request.headers).map(([key, value]) =>
+    "    " + JSON.stringify(key) + ": " + headerValue(value, "api_key") + ","
+  );
+  const rows = [
+    "# pip install requests",
+    "import os",
+    "import requests",
+    "",
+    'api_key = os.environ["NEW_API_KEY"]',
+    "headers = {",
+    ...headers,
+    "}",
+    "",
+  ];
+  if (request.payload) {
+    rows.push("payload = " + JSON.stringify(request.payload, null, 4), "");
+  }
+  const argumentsList = ['"' + baseUrl + request.path + '"', "headers=headers", "timeout=30"];
+  if (request.payload) argumentsList.push("json=payload");
+  rows.push("response = requests." + method + "(", "    " + argumentsList.join(",\n    "), ")");
+  rows.push("response.raise_for_status()", "print(response.json())");
+  return rows.join("\n");
+}
+
+function renderNode(request) {
+  const headers = { ...request.headers };
+  if (request.payload) headers["Content-Type"] = "application/json";
+  const rows = [
+    'const apiKey = process.env.NEW_API_KEY;',
+    'const response = await fetch("' + baseUrl + request.path + '", {',
+    '  method: "' + (request.payload ? "POST" : "GET") + '",',
+    "  headers: {",
+    ...Object.entries(headers).map(([key, value]) =>
+      "    " + JSON.stringify(key) + ": " +
+      headerValue(value, "apiKey") + ","
+    ),
+    "  },",
+  ];
+  if (request.payload) {
+    rows.push("  body: JSON.stringify(" + JSON.stringify(request.payload, null, 2).replaceAll("\n", "\n  ") + "),");
+  }
+  rows.push("});", "if (!response.ok) throw new Error(await response.text());", "console.log(await response.json());");
+  return rows.join("\n");
+}
+
 document.getElementById("endpoint").textContent = baseUrl;
 const exampleCode = document.getElementById("example");
 const examplePanel = document.getElementById("example-panel");
 const tabList = document.querySelector(".tabs");
 const tabs = [...tabList.querySelectorAll("[role=tab]")];
+const requestOptions = [...document.querySelectorAll("[data-request]")];
+const renderers = { curl: renderCurl, python: renderPython, node: renderNode };
+let requestType = "chat";
+let activeTab = tabs[0];
+
+function renderExample() {
+  const code = renderers[activeTab.dataset.example](requests[requestType]);
+  const fragment = document.createDocumentFragment();
+  const tokens = /"(?:\\.|[^"\\])*"|'[^'\n]*'|^#.*$/gm;
+  let offset = 0;
+  for (const match of code.matchAll(tokens)) {
+    fragment.append(code.slice(offset, match.index));
+    const token = document.createElement("span");
+    token.className = match[0].startsWith("#") ? "code-comment" : "code-string";
+    token.textContent = match[0];
+    fragment.append(token);
+    offset = match.index + match[0].length;
+  }
+  fragment.append(code.slice(offset));
+  exampleCode.replaceChildren(fragment);
+  exampleCode.parentElement.scrollLeft = 0;
+}
 
 function selectExample(tab) {
+  activeTab = tab;
   for (const candidate of tabs) {
     candidate.setAttribute("aria-selected", String(candidate === tab));
     candidate.tabIndex = candidate === tab ? 0 : -1;
   }
-  exampleCode.textContent = examples[tab.dataset.example].join("\n");
   examplePanel.setAttribute("aria-labelledby", tab.id);
-  exampleCode.parentElement.scrollLeft = 0;
+  renderExample();
 }
 
-selectExample(tabs[0]);
+for (const option of requestOptions) {
+  option.addEventListener("click", () => {
+    requestType = option.dataset.request;
+    for (const candidate of requestOptions) {
+      candidate.setAttribute("aria-pressed", String(candidate === option));
+    }
+    renderExample();
+  });
+}
+selectExample(activeTab);
 for (const tab of tabs) {
   tab.addEventListener("click", () => selectExample(tab));
 }
