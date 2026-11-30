@@ -45,6 +45,29 @@ For commercial licensing, please contact support@quantumnous.com
   }
 }
 
+/* Keep protocol values in their original order inside right-to-left pages. */
+@layer base {
+  [dir='rtl'] :is(pre, code, kbd, samp):not([dir], [dir='ltr'] *) {
+    unicode-bidi: plaintext;
+  }
+  [dir='rtl']
+    :where(
+      input[type='email'],
+      input[type='url'],
+      input[type='tel'],
+      input[type='number'],
+      input[autocomplete='email'],
+      .font-mono,
+      .cm-editor,
+      .json-code-editor-textarea,
+      .json-code-editor-highlight,
+      .json-code-editor-lines
+    ) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
 /* Shiki dual themes: token colors follow dark theme (pre background stays `bg-background` on the block) */
 @layer components {
   .shiki span {

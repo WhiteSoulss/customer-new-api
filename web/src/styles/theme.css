@@ -17,6 +17,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 @custom-variant dark (&:is(.dark *));
+/* Direction follows the explicit layout setting even when the browser target
+   turns :dir() into language-based selectors. */
+@custom-variant ltr (&:where([dir='ltr'], [dir='ltr'] *));
+@custom-variant rtl (&:where([dir='rtl'], [dir='rtl'] *));
 
 @theme inline {
   --font-sans: var(--font-ui-sans);
