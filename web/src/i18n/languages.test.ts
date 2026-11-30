@@ -18,7 +18,11 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { describe, expect, test } from 'vitest'
 
-import { convertDetectedLanguage } from './languages'
+import {
+  convertDetectedLanguage,
+  normalizeInterfaceLanguage,
+  toIntlLocale,
+} from './languages'
 
 describe('convertDetectedLanguage', () => {
   test('maps browser BCP-47 Chinese tags onto interface codes', () => {
@@ -46,4 +50,13 @@ describe('convertDetectedLanguage', () => {
     expect(convertDetectedLanguage('fr-FR')).toBe('fr-FR')
     expect(convertDetectedLanguage('ja')).toBe('ja')
   })
+})
+
+test('uses the Arabic catalog for regional Arabic browser and account locales', () => {
+  for (const language of ['ar', 'ar-SA', 'AR_eg']) {
+    expect(convertDetectedLanguage(language)).toBe('ar')
+    expect(normalizeInterfaceLanguage(language)).toBe('ar')
+  }
+  expect(toIntlLocale('ar')).toBe('ar')
+  expect(normalizeInterfaceLanguage('archive')).toBe('en')
 })

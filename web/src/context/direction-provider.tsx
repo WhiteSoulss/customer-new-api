@@ -17,13 +17,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { DirectionProvider as BaseDirectionProvider } from '@base-ui/react/direction-provider'
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useLayoutEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
+import { toIntlLocale } from '@/i18n/languages'
 import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
 
 export type Direction = 'ltr' | 'rtl'
 
-const DEFAULT_DIRECTION = 'ltr'
 const DIRECTION_COOKIE_NAME = 'dir'
 const DIRECTION_COOKIE_MAX_AGE = 60 * 60 * 24 * 365 // 1 year
 
@@ -37,29 +38,38 @@ type DirectionContextType = {
 const DirectionContext = createContext<DirectionContextType | null>(null)
 
 export function DirectionProvider({ children }: { children: React.ReactNode }) {
-  const [dir, _setDir] = useState<Direction>(
-    () => (getCookie(DIRECTION_COOKIE_NAME) as Direction) || DEFAULT_DIRECTION
-  )
+  const { i18n } = useTranslation()
+  const locale = toIntlLocale(i18n.resolvedLanguage || i18n.language) ?? 'en'
+  const defaultDir = i18n.dir(locale)
+  const [override, setOverride] = useState<Direction | undefined>(() => {
+    const stored = getCookie(DIRECTION_COOKIE_NAME)
+    if (stored === 'ltr' || stored === 'rtl') return stored
+  })
+  const dir = override ?? defaultDir
 
-  useEffect(() => {
-    const htmlElement = document.documentElement
-    htmlElement.setAttribute('dir', dir)
-  }, [dir])
-
-  const setDir = (dir: Direction) => {
-    _setDir(dir)
-    setCookie(DIRECTION_COOKIE_NAME, dir, DIRECTION_COOKIE_MAX_AGE)
-  }
+  useLayoutEffect(() => {
+    document.documentElement.lang = locale
+    document.documentElement.dir = dir
+  }, [dir, locale])
 
   const resetDir = () => {
-    _setDir(DEFAULT_DIRECTION)
+    setOverride(undefined)
     removeCookie(DIRECTION_COOKIE_NAME)
+  }
+
+  const setDir = (nextDir: Direction) => {
+    if (nextDir === defaultDir) {
+      resetDir()
+      return
+    }
+    setOverride(nextDir)
+    setCookie(DIRECTION_COOKIE_NAME, nextDir, DIRECTION_COOKIE_MAX_AGE)
   }
 
   return (
     <DirectionContext
       value={{
-        defaultDir: DEFAULT_DIRECTION,
+        defaultDir,
         dir,
         setDir,
         resetDir,

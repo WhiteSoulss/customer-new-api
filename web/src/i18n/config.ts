@@ -20,7 +20,11 @@ import i18n from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
 
-import { convertDetectedLanguage } from './languages'
+import {
+  convertDetectedLanguage,
+  INTERFACE_LANGUAGE_OPTIONS,
+} from './languages'
+import ar from './locales/ar.json'
 import en from './locales/en.json'
 import fr from './locales/fr.json'
 import ja from './locales/ja.json'
@@ -30,6 +34,7 @@ import zhTW from './locales/zh-TW.json'
 import zhCN from './locales/zh.json'
 
 export const resources = {
+  ar,
   en,
   zhCN,
   fr,
@@ -39,13 +44,27 @@ export const resources = {
   zhTW,
 } as const
 
+try {
+  // Preserve the preference from the customer homepage's original switcher.
+  const legacyKey = 'vision-tech-home-language'
+  const previous = window.localStorage.getItem(legacyKey)
+  if (previous !== null) {
+    window.localStorage.removeItem(legacyKey)
+    if (JSON.parse(previous)?.state?.isArabic === true) {
+      window.localStorage.setItem('i18nextLng', 'ar')
+    }
+  }
+} catch {
+  // An unavailable or malformed legacy preference must not prevent startup.
+}
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
     fallbackLng: 'en',
-    supportedLngs: ['en', 'zhCN', 'fr', 'ru', 'ja', 'vi', 'zhTW'],
+    supportedLngs: INTERFACE_LANGUAGE_OPTIONS.map(({ code }) => code),
     load: 'currentOnly',
     nsSeparator: false, // Allow literal colons in keys (e.g., URLs, labels)
     debug: import.meta.env.DEV,

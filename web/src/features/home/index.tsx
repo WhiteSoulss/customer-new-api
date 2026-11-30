@@ -19,14 +19,12 @@ For commercial licensing, please contact support@quantumnous.com
 import { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { LanguageSwitcher } from '@/components/language-switcher'
 import { PublicLayout } from '@/components/layout'
 import { Footer } from '@/components/layout/components/footer'
 import { RichContent } from '@/components/rich-content'
 import { useTheme } from '@/context/theme-provider'
 import { isLikelyHtml } from '@/lib/content-format'
 import { useAuthStore } from '@/stores/auth-store'
-import { useHomeLanguageStore } from '@/stores/home-language-store'
 
 import { CTA, Features, Hero, HowItWorks, Stats } from './components'
 import { useHomePageContent } from './hooks'
@@ -38,13 +36,6 @@ export function Home() {
   const { auth } = useAuthStore()
   const isAuthenticated = !!auth.user
   const { content, isLoaded, isUrl } = useHomePageContent()
-  const isArabic = useHomeLanguageStore((state) => state.isArabic)
-  const setArabic = useHomeLanguageStore((state) => state.setArabic)
-  const homeUrl = isUrl ? new URL(content) : undefined
-  const hasArabic =
-    homeUrl?.origin === window.location.origin &&
-    (homeUrl.pathname === '/home/' || homeUrl.pathname === '/home/index.html')
-  const homeLanguage = hasArabic && isArabic ? 'ar' : i18n.language
 
   const syncIframePreferences = useCallback(() => {
     try {
@@ -52,11 +43,14 @@ export function Home() {
         { themeMode: resolvedTheme },
         '*'
       )
-      iframeRef.current?.contentWindow?.postMessage({ lang: homeLanguage }, '*')
+      iframeRef.current?.contentWindow?.postMessage(
+        { lang: i18n.language },
+        '*'
+      )
     } catch {
       // Cross-origin frames may reject access while navigating.
     }
-  }, [homeLanguage, resolvedTheme])
+  }, [i18n.language, resolvedTheme])
 
   useEffect(() => {
     if (isUrl) {
@@ -77,20 +71,7 @@ export function Home() {
   if (content) {
     if (isUrl) {
       return (
-        <PublicLayout
-          showMainContainer={false}
-          headerProps={{
-            languageSwitcher: hasArabic ? (
-              <LanguageSwitcher
-                additionalLanguage={{
-                  label: 'العربية',
-                  selected: isArabic,
-                  onSelect: setArabic,
-                }}
-              />
-            ) : undefined,
-          }}
-        >
+        <PublicLayout showMainContainer={false}>
           {/*
             allow-top-navigation-by-user-activation: the custom home page URL is
             admin-configured (trusted); this lets its target="_top" nav/menu links

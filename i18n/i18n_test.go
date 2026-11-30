@@ -37,6 +37,8 @@ func TestLanguageFromUserSetting(t *testing.T) {
 		{"zh-Hant-TW", LangZhTW},
 		{"zh", LangZhCN},
 		{"en", LangEn},
+		{"ar", LangAr},
+		{"ar_SA", LangAr},
 		{"fr", LangEn},
 		{"ja", LangEn},
 	} {
@@ -45,6 +47,16 @@ func TestLanguageFromUserSetting(t *testing.T) {
 		c.Set(string(constant.ContextKeyUserSetting), dto.UserSetting{Language: tc.saved})
 		assert.Equal(t, tc.want, StatedLang(c), tc.saved)
 	}
+}
+
+func TestArabicRequestAndTemplate(t *testing.T) {
+	require.NoError(t, Init())
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest("GET", "/v1/models", nil)
+	c.Request.Header.Set("Accept-Language", "ar-EG, en;q=0.8")
+	assert.Equal(t, LangAr, StatedLang(c))
+	assert.Equal(t, "رمز التحقق الخاص بك هو: <strong>123456</strong>",
+		T(c, "email.verification.code", map[string]any{"Code": "123456"}))
 }
 
 // TokenAuth puts the user's settings into the request. A user who saved no

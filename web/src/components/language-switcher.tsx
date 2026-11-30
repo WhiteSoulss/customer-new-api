@@ -35,23 +35,12 @@ import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/auth-store'
 
-type LanguageSwitcherProps = {
-  additionalLanguage?: {
-    label: string
-    selected: boolean
-    onSelect: (selected: boolean) => void
-  }
-}
-
-export function LanguageSwitcher({
-  additionalLanguage,
-}: LanguageSwitcherProps) {
+export function LanguageSwitcher() {
   const { i18n, t } = useTranslation()
   const user = useAuthStore((s) => s.auth.user)
   const currentLanguage = normalizeInterfaceLanguage(i18n.language)
   const handleChangeLanguage = useCallback(
     async (code: string) => {
-      additionalLanguage?.onSelect(false)
       await i18n.changeLanguage(code)
       if (user) {
         try {
@@ -61,7 +50,7 @@ export function LanguageSwitcher({
         }
       }
     },
-    [additionalLanguage, i18n, user]
+    [i18n, user]
   )
 
   return (
@@ -83,21 +72,11 @@ export function LanguageSwitcher({
               size={14}
               className={cn(
                 'ms-auto',
-                (additionalLanguage?.selected ||
-                  currentLanguage !== lang.code) &&
-                  'hidden'
+                currentLanguage !== lang.code && 'hidden'
               )}
             />
           </DropdownMenuItem>
         ))}
-        {additionalLanguage && (
-          <DropdownMenuItem onClick={() => additionalLanguage.onSelect(true)}>
-            {additionalLanguage.label}
-            {additionalLanguage.selected && (
-              <Check size={14} className='ms-auto' />
-            )}
-          </DropdownMenuItem>
-        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )
