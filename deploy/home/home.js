@@ -63,12 +63,12 @@ const requests = {
   chat: {
     path: "/chat/completions",
     headers: { Authorization: "Bearer $NEW_API_KEY" },
-    payload: { model: "YOUR_MODEL_ID", messages: [message] },
+    payload: { messages: [message] },
   },
   messages: {
     path: "/messages",
     headers: { "x-api-key": "$NEW_API_KEY", "anthropic-version": "2023-06-01" },
-    payload: { model: "YOUR_MODEL_ID", max_tokens: 256, messages: [message] },
+    payload: { max_tokens: 256, messages: [message] },
   },
   models: {
     path: "/models",
@@ -147,13 +147,19 @@ const exampleCode = document.getElementById("example");
 const examplePanel = document.getElementById("example-panel");
 const tabList = document.querySelector(".tabs");
 const tabs = [...tabList.querySelectorAll("[role=tab]")];
+const modelPicker = document.querySelector(".model-picker");
 const requestOptions = [...document.querySelectorAll("[data-request]")];
 const renderers = { curl: renderCurl, python: renderPython, node: renderNode };
 let requestType = "chat";
 let activeTab = tabs[0];
 
 function renderExample() {
-  const code = renderers[activeTab.dataset.example](requests[requestType]);
+  const request = requests[requestType];
+  const model = modelPicker.querySelector("input:checked").value;
+  const example = request.payload
+    ? { ...request, payload: { model, ...request.payload } }
+    : request;
+  const code = renderers[activeTab.dataset.example](example);
   const fragment = document.createDocumentFragment();
   const tokens = /"(?:\\.|[^"\\])*"|'[^'\n]*'|^#.*$/gm;
   let offset = 0;
@@ -180,6 +186,7 @@ function selectExample(tab) {
   renderExample();
 }
 
+modelPicker.addEventListener("change", renderExample);
 for (const option of requestOptions) {
   option.addEventListener("click", () => {
     requestType = option.dataset.request;
