@@ -1,4 +1,3 @@
-const languageSelect = document.getElementById("language");
 const textElements = document.querySelectorAll("[data-text]");
 const labelElements = document.querySelectorAll("[data-label]");
 const status = document.getElementById("status");
@@ -7,15 +6,21 @@ let translations;
 
 function supportedLanguage(value) {
   if (typeof value !== "string") return undefined;
-  switch (value.toLowerCase().split("-")[0]) {
-    case "zh":
-    case "zhcn":
+  const base = value.toLowerCase().split("-")[0];
+  switch (base) {
     case "zhtw":
+      return "zh-TW";
+    case "zh":
+      return /^zh-(tw|hk|mo|hant)(-|$)/i.test(value) ? "zh-TW" : "zh-CN";
+    case "zhcn":
       return "zh-CN";
+    case "en":
+    case "fr":
     case "ru":
-      return "ru";
     case "ar":
-      return "ar";
+    case "ja":
+    case "vi":
+      return base;
   }
 }
 
@@ -24,7 +29,6 @@ function applyLanguage(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
   document.querySelector('meta[name="description"]').content = translations.intro;
-  languageSelect.value = language;
   status.textContent = "";
   for (const node of textElements) {
     clearTimeout(copyTimers.get(node));
@@ -37,24 +41,8 @@ function applyLanguage(language) {
 }
 
 const pageLanguage = supportedLanguage(new URLSearchParams(location.search).get("lang"));
-let selectedLanguage = pageLanguage;
-try {
-  selectedLanguage ||= supportedLanguage(localStorage.getItem("vision-tech-home-language"));
-} catch {
-  // The New API homepage frame is sandboxed and may block storage.
-}
 const browserLanguage = navigator.languages.map(supportedLanguage).find(Boolean);
-applyLanguage(selectedLanguage || browserLanguage || "zh-CN");
-
-languageSelect.addEventListener("change", () => {
-  selectedLanguage = languageSelect.value;
-  applyLanguage(selectedLanguage);
-  try {
-    localStorage.setItem("vision-tech-home-language", selectedLanguage);
-  } catch {
-    // Storage is optional in an embedded homepage.
-  }
-});
+applyLanguage(pageLanguage || browserLanguage || "zh-CN");
 
 window.addEventListener("message", (event) => {
   if (window.parent === window || event.source !== window.parent || event.origin !== location.origin) return;
@@ -62,8 +50,9 @@ window.addEventListener("message", (event) => {
   if (theme === "light" || theme === "dark") {
     document.documentElement.dataset.parentTheme = theme;
   }
-  const language = supportedLanguage(event.data?.lang);
-  if (!selectedLanguage && language) applyLanguage(language);
+  if (typeof event.data?.lang === "string") {
+    applyLanguage(supportedLanguage(event.data.lang) || "en");
+  }
 });
 
 const baseUrl = location.origin + "/v1";
