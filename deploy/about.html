@@ -1,0 +1,416 @@
+<style>
+  .vision-about {
+    --about-accent: #00675d;
+    --about-rule: color-mix(in srgb, currentColor 17%, transparent);
+    --about-panel: color-mix(in srgb, var(--about-accent) 6%, transparent);
+    --about-muted: color-mix(in srgb, currentColor 76%, transparent);
+    margin-inline: auto;
+    max-inline-size: 55rem;
+    padding-block: clamp(7rem, 12vw, 10rem) clamp(3rem, 8vw, 6rem);
+    padding-inline: clamp(1rem, 5vw, 2rem);
+    text-align: start;
+  }
+
+  .dark .vision-about {
+    --about-accent: #79dfca;
+  }
+
+  .vision-about-copy {
+    display: none;
+  }
+
+  .vision-about-copy[data-locale="en"] {
+    display: block;
+  }
+
+  :host(:is(:lang(zh-CN), :lang(zh-TW), :lang(ar), :lang(fr), :lang(ru), :lang(ja), :lang(vi)))
+    .vision-about-copy[data-locale="en"] {
+    display: none;
+  }
+
+  :host(:lang(zh-CN)) .vision-about-copy[data-locale="zh-CN"],
+  :host(:lang(zh-TW)) .vision-about-copy[data-locale="zh-TW"],
+  :host(:lang(ar)) .vision-about-copy[data-locale="ar"],
+  :host(:lang(fr)) .vision-about-copy[data-locale="fr"],
+  :host(:lang(ru)) .vision-about-copy[data-locale="ru"],
+  :host(:lang(ja)) .vision-about-copy[data-locale="ja"],
+  :host(:lang(vi)) .vision-about-copy[data-locale="vi"] {
+    display: block;
+  }
+
+  .vision-about h1,
+  .vision-about h2,
+  .vision-about h3,
+  .vision-about p {
+    margin: 0;
+  }
+
+  .vision-about-intro {
+    border-block-end: 1px solid var(--about-rule);
+    padding-block-end: clamp(1.75rem, 5vw, 3rem);
+    text-align: center;
+  }
+
+  .vision-about h1 {
+    font-size: clamp(2.1rem, 5vw, 3.45rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .vision-about-intro p {
+    color: var(--about-muted);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    margin: 1.125rem auto 0;
+    max-inline-size: 56ch;
+  }
+
+  .vision-about-services,
+  .vision-about-start {
+    margin-block-start: clamp(2rem, 5vw, 3rem);
+  }
+
+  .vision-about h2 {
+    font-size: clamp(1.35rem, 3vw, 1.625rem);
+    font-weight: 650;
+    line-height: 1.4;
+    margin-block-end: .8rem;
+  }
+
+  .vision-about h3 {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.55;
+  }
+
+  .vision-about-services ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .vision-about-services li {
+    border-block-end: 1px solid var(--about-rule);
+    padding-block: 1rem;
+  }
+
+  .vision-about-services p,
+  .vision-about-start p {
+    color: var(--about-muted);
+    line-height: 1.75;
+  }
+
+  .vision-about-services p {
+    margin-block-start: .25rem;
+  }
+
+  .vision-about-start {
+    background: var(--about-panel);
+    border: 1px solid var(--about-rule);
+    border-radius: 1rem;
+    padding: clamp(1.125rem, 4vw, 1.75rem);
+  }
+
+  .vision-about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    margin-block-start: 1rem;
+  }
+
+  .vision-about-links a {
+    align-items: center;
+    color: var(--about-accent);
+    display: inline-flex;
+    font-weight: 650;
+    min-block-size: 2.5rem;
+    text-decoration: underline;
+    text-underline-offset: .23em;
+  }
+
+  .vision-about-footer {
+    color: var(--about-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: .8125rem;
+    gap: .4rem .9rem;
+    justify-content: center;
+    margin-block-start: 2.25rem;
+  }
+
+  .vision-about-footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<main class="vision-about">
+  <article class="vision-about-copy" data-locale="zh-CN" lang="zh-CN" dir="ltr">
+    <header class="vision-about-intro">
+      <h1>关于汇境智能</h1>
+      <p>汇境智能为开发者和企业提供统一的 AI 模型 API 接入。通过一个兼容 OpenAI 的接口，你可以在同一个项目里试用和切换可用模型，并在控制台查看调用记录和用量。</p>
+    </header>
+    <section class="vision-about-services">
+      <h2>我们的服务</h2>
+      <ul role="list">
+        <li>
+          <h3>统一的模型接口</h3>
+          <p>沿用熟悉的请求格式，通过同一个 API 地址调用支持的模型。</p>
+        </li>
+        <li>
+          <h3>模型目录与价格</h3>
+          <p>在模型广场查看当前开放的模型、支持的能力和计费方式。</p>
+        </li>
+        <li>
+          <h3>密钥与用量管理</h3>
+          <p>在控制台创建 API 密钥，查看调用记录与用量。</p>
+        </li>
+      </ul>
+    </section>
+    <section class="vision-about-start">
+      <h2>如何接入</h2>
+      <p>登录控制台创建 API 密钥，再按接入文档发送第一条请求。团队评估时，可以先从模型广场选一款符合需求的模型。</p>
+      <div class="vision-about-links">
+        <a href="/docs/">阅读接入文档</a>
+        <a href="/pricing">浏览模型广场</a>
+        <a href="/dashboard">打开控制台</a>
+      </div>
+    </section>
+  </article>
+
+  <article class="vision-about-copy" data-locale="zh-TW" lang="zh-TW" dir="ltr">
+    <header class="vision-about-intro">
+      <h1>關於匯境智能</h1>
+      <p>匯境智能為開發者和企業提供統一的 AI 模型 API 存取。透過一個相容 OpenAI 的介面，你可以在同一個專案中試用及切換可用模型，並在控制台查看呼叫紀錄及用量。</p>
+    </header>
+    <section class="vision-about-services">
+      <h2>我們的服務</h2>
+      <ul role="list">
+        <li>
+          <h3>統一的模型介面</h3>
+          <p>沿用熟悉的請求格式，透過同一個 API 網址呼叫支援的模型。</p>
+        </li>
+        <li>
+          <h3>模型目錄與價格</h3>
+          <p>在模型廣場查看目前開放的模型、支援的功能及計費方式。</p>
+        </li>
+        <li>
+          <h3>金鑰與用量管理</h3>
+          <p>在控制台建立 API 金鑰，查看呼叫紀錄及用量。</p>
+        </li>
+      </ul>
+    </section>
+    <section class="vision-about-start">
+      <h2>如何接入</h2>
+      <p>登入控制台建立 API 金鑰，再依照串接文件送出第一個請求。團隊評估時，可以先從模型廣場挑選一款符合需求的模型。</p>
+      <div class="vision-about-links">
+        <a href="/docs/">閱讀串接文件</a>
+        <a href="/pricing">瀏覽模型廣場</a>
+        <a href="/dashboard">開啟控制台</a>
+      </div>
+    </section>
+  </article>
+
+  <article class="vision-about-copy" data-locale="en" lang="en" dir="ltr">
+    <header class="vision-about-intro">
+      <h1>About Vision Tech</h1>
+      <p>Vision Tech gives developers and businesses a single API for accessing AI models. Use one OpenAI-compatible endpoint to try and switch between available models in the same project, and review requests and usage in the console.</p>
+    </header>
+    <section class="vision-about-services">
+      <h2>What we offer</h2>
+      <ul role="list">
+        <li>
+          <h3>One API for supported models</h3>
+          <p>Use a familiar request format and a single base URL to call supported models.</p>
+        </li>
+        <li>
+          <h3>Model catalog and pricing</h3>
+          <p>See which models are available, what they support, and how usage is priced.</p>
+        </li>
+        <li>
+          <h3>API keys and usage</h3>
+          <p>Create API keys and review request history and usage in the console.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="vision-about-start">
+      <h2>Get started</h2>
+      <p>Sign in to create an API key, then follow the developer guide to send your first request. If you’re evaluating the platform for a team, start with the catalog to find a model that fits your use case.</p>
+      <div class="vision-about-links">
+        <a href="/docs/">Read the developer guide</a>
+        <a href="/pricing">Browse the model catalog</a>
+        <a href="/dashboard">Open the console</a>
+      </div>
+    </section>
+  </article>
+
+  <article class="vision-about-copy" data-locale="ar" lang="ar" dir="rtl">
+    <header class="vision-about-intro">
+      <h1>عن Vision Tech</h1>
+      <p>توفّر Vision Tech للمطوّرين والشركات واجهة برمجية موحّدة للوصول إلى نماذج الذكاء الاصطناعي. يمكنك تجربة النماذج المتاحة والتبديل بينها داخل المشروع نفسه عبر واجهة متوافقة مع OpenAI، ومراجعة الطلبات والاستخدام من لوحة التحكّم.</p>
+    </header>
+    <section class="vision-about-services">
+      <h2>خدماتنا</h2>
+      <ul role="list">
+        <li>
+          <h3>واجهة موحّدة للنماذج المدعومة</h3>
+          <p>استخدم صيغة طلب مألوفة وعنوانًا أساسيًا واحدًا لاستدعاء النماذج المدعومة.</p>
+        </li>
+        <li>
+          <h3>دليل النماذج والأسعار</h3>
+          <p>اطّلع على النماذج المتاحة وخصائصها وطريقة احتساب التكلفة.</p>
+        </li>
+        <li>
+          <h3>مفاتيح الواجهة ومتابعة الاستخدام</h3>
+          <p>أنشئ مفاتيح API وراجع سجل الطلبات والاستخدام من لوحة التحكّم.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="vision-about-start">
+      <h2>البدء باستخدام المنصّة</h2>
+      <p>سجّل الدخول لإنشاء مفتاح API، ثم اتّبع دليل المطوّرين لإرسال طلبك الأوّل. إذا كنت تقيّم المنصّة لفريقك، فابدأ باختيار نموذج يناسب احتياجاتك من دليل النماذج.</p>
+      <div class="vision-about-links">
+        <a href="/docs/">قراءة دليل المطوّرين</a>
+        <a href="/pricing">تصفّح دليل النماذج</a>
+        <a href="/dashboard">فتح لوحة التحكّم</a>
+      </div>
+    </section>
+  </article>
+
+  <article class="vision-about-copy" data-locale="fr" lang="fr" dir="ltr">
+    <header class="vision-about-intro">
+      <h1>À propos de Vision Tech</h1>
+      <p>Vision Tech offre aux développeurs et aux entreprises un accès unifié aux modèles d’IA. Une seule API compatible avec OpenAI permet d’essayer les modèles disponibles et de passer de l’un à l’autre dans un même projet. La console permet de consulter les requêtes et l’utilisation.</p>
+    </header>
+    <section class="vision-about-services">
+      <h2>Nos services</h2>
+      <ul role="list">
+        <li>
+          <h3>Une API pour les modèles pris en charge</h3>
+          <p>Utilisez un format de requête familier et une seule URL de base pour appeler les modèles pris en charge.</p>
+        </li>
+        <li>
+          <h3>Catalogue des modèles et tarifs</h3>
+          <p>Découvrez les modèles disponibles, leurs fonctionnalités et leurs modalités de tarification.</p>
+        </li>
+        <li>
+          <h3>Clés API et suivi de l’utilisation</h3>
+          <p>Créez des clés API et consultez l’historique des requêtes et l’utilisation depuis la console.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="vision-about-start">
+      <h2>Premiers pas</h2>
+      <p>Connectez-vous pour créer une clé API, puis suivez le guide développeur pour envoyer votre première requête. Si vous évaluez la plateforme pour votre équipe, consultez le catalogue pour trouver un modèle adapté à vos besoins.</p>
+      <div class="vision-about-links">
+        <a href="/docs/">Lire le guide développeur</a>
+        <a href="/pricing">Parcourir le catalogue</a>
+        <a href="/dashboard">Ouvrir la console</a>
+      </div>
+    </section>
+  </article>
+
+  <article class="vision-about-copy" data-locale="ru" lang="ru" dir="ltr">
+    <header class="vision-about-intro">
+      <h1>О платформе Vision Tech</h1>
+      <p>Vision Tech предоставляет разработчикам и компаниям единый API для доступа к моделям ИИ. Через интерфейс, совместимый с OpenAI, можно пробовать доступные модели и переключаться между ними в одном проекте, а в консоли — просматривать запросы и статистику использования.</p>
+    </header>
+    <section class="vision-about-services">
+      <h2>Наши возможности</h2>
+      <ul role="list">
+        <li>
+          <h3>Единый API для поддерживаемых моделей</h3>
+          <p>Отправляйте запросы в привычном формате на один базовый адрес.</p>
+        </li>
+        <li>
+          <h3>Каталог моделей и цены</h3>
+          <p>Узнайте, какие модели доступны, что они поддерживают и как рассчитывается стоимость.</p>
+        </li>
+        <li>
+          <h3>Ключи API и статистика</h3>
+          <p>Создавайте ключи API и просматривайте историю запросов и статистику использования в консоли.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="vision-about-start">
+      <h2>Как начать</h2>
+      <p>Войдите в консоль, чтобы создать ключ API, а затем отправьте первый запрос по документации. Если вы оцениваете платформу для команды, начните с каталога и выберите подходящую модель.</p>
+      <div class="vision-about-links">
+        <a href="/docs/">Читать документацию</a>
+        <a href="/pricing">Открыть каталог моделей</a>
+        <a href="/dashboard">Перейти в консоль</a>
+      </div>
+    </section>
+  </article>
+
+  <article class="vision-about-copy" data-locale="ja" lang="ja" dir="ltr">
+    <header class="vision-about-intro">
+      <h1>Vision Tech について</h1>
+      <p>Vision Tech は、開発者や企業が AI モデルを利用するための統合 API を提供します。OpenAI 互換のインターフェースを使って、同じプロジェクト内で利用可能なモデルを試したり切り替えたりできます。リクエスト履歴と利用量はコンソールで確認できます。</p>
+    </header>
+    <section class="vision-about-services">
+      <h2>提供サービス</h2>
+      <ul role="list">
+        <li>
+          <h3>対応モデルを呼び出す統合 API</h3>
+          <p>使い慣れたリクエスト形式と共通のベース URL で、対応モデルを呼び出せます。</p>
+        </li>
+        <li>
+          <h3>モデル一覧と料金</h3>
+          <p>利用可能なモデル、対応機能、課金方法を確認できます。</p>
+        </li>
+        <li>
+          <h3>API キーと利用量の管理</h3>
+          <p>コンソールで API キーを作成し、リクエスト履歴や利用量を確認できます。</p>
+        </li>
+      </ul>
+    </section>
+    <section class="vision-about-start">
+      <h2>利用を開始する</h2>
+      <p>コンソールにログインして API キーを作成し、開発者ガイドに従って最初のリクエストを送信してください。チームでの利用を検討している場合は、まずモデル一覧から用途に合うモデルを選んでください。</p>
+      <div class="vision-about-links">
+        <a href="/docs/">開発者ガイドを読む</a>
+        <a href="/pricing">モデル一覧を見る</a>
+        <a href="/dashboard">コンソールを開く</a>
+      </div>
+    </section>
+  </article>
+
+  <article class="vision-about-copy" data-locale="vi" lang="vi" dir="ltr">
+    <header class="vision-about-intro">
+      <h1>Giới thiệu về Vision Tech</h1>
+      <p>Vision Tech cung cấp cho nhà phát triển và doanh nghiệp một API thống nhất để truy cập các mô hình AI. Một điểm cuối tương thích với OpenAI cho phép bạn thử và chuyển đổi giữa các mô hình hiện có trong cùng một dự án, đồng thời xem yêu cầu và mức sử dụng trong bảng điều khiển.</p>
+    </header>
+    <section class="vision-about-services">
+      <h2>Dịch vụ của chúng tôi</h2>
+      <ul role="list">
+        <li>
+          <h3>Một API cho các mô hình được hỗ trợ</h3>
+          <p>Sử dụng định dạng yêu cầu quen thuộc và một URL cơ sở để gọi các mô hình được hỗ trợ.</p>
+        </li>
+        <li>
+          <h3>Danh mục mô hình và giá</h3>
+          <p>Xem các mô hình hiện có, tính năng được hỗ trợ và cách tính phí sử dụng.</p>
+        </li>
+        <li>
+          <h3>Khóa API và theo dõi mức sử dụng</h3>
+          <p>Tạo khóa API, xem lịch sử yêu cầu và mức sử dụng trong bảng điều khiển.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="vision-about-start">
+      <h2>Bắt đầu</h2>
+      <p>Đăng nhập để tạo khóa API, sau đó làm theo hướng dẫn dành cho nhà phát triển để gửi yêu cầu đầu tiên. Nếu bạn đang đánh giá nền tảng cho nhóm, hãy bắt đầu bằng cách chọn mô hình phù hợp trong danh mục.</p>
+      <div class="vision-about-links">
+        <a href="/docs/">Đọc hướng dẫn tích hợp</a>
+        <a href="/pricing">Duyệt danh mục mô hình</a>
+        <a href="/dashboard">Mở bảng điều khiển</a>
+      </div>
+    </section>
+  </article>
+
+  <footer class="vision-about-footer" lang="en" dir="ltr">
+    <a href="https://github.com/QuantumNous/new-api">New API · QuantumNous</a>
+    <a href="https://github.com/QuantumNous/new-api/blob/main/LICENSE">AGPL v3.0</a>
+  </footer>
+</main>
